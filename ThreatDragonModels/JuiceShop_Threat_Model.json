@@ -36,7 +36,9 @@
             },
             "attrs": {
               "body": {
-                "stroke": "green"
+                "stroke": "green",
+                "strokeWidth": 3,
+                "strokeDasharray": "10 5"
               },
               "label": {
                 "text": "Docker Container Boundary"
