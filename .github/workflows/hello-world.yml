@@ -1,22 +1,19 @@
-name: hello-world
-on: push
-
+name: Hello World
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   hello:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
       - name: Say hello
-        run: echo "Hello, world! Commit ${GITHUB_SHA::7} on branch ${GITHUB_REF_NAME}"
-
+        run: echo "Hello, world! Triggered by ${{ github.actor }} on ${{ github.sha }}"
   report:
-    runs-on: ubuntu-latest
     needs: hello
+    runs-on: ubuntu-latest
     steps:
-      - name: Write summary
-        run: |
-          echo "## Pipeline report" >> "$GITHUB_STEP_SUMMARY"
-          echo "Job **hello** finished successfully." >> "$GITHUB_STEP_SUMMARY"
-          echo "Triggered by ${GITHUB_ACTOR} via ${GITHUB_EVENT_NAME}." >> "$GITHUB_STEP_SUMMARY"
-          
+      - name: Second job
+        run: echo "This job ran after hello"
