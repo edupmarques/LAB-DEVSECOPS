@@ -1,0 +1,1068 @@
+{
+  "version": "2.6.2",
+  "summary": {
+    "title": "Juice Shop Secure Pipeline",
+    "owner": "edupmarques&joaofvcardoso",
+    "description": "Modelo de ameacas da OWASP Juice Shop a correr em Docker (LES2026, Tutorial 10, Exercicio 1).",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [
+      {
+        "name": "edupmarques"
+      },
+      {
+        "name": "joaofvcardoso"
+      }
+    ],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "Juice Shop DFD",
+        "diagramType": "STRIDE",
+        "placeholder": "New STRIDE diagram description",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.6.2",
+        "description": "Utilizador -> Browser -> Juice Shop -> Base de dados, com a aplicacao e a BD dentro do container Docker.",
+        "cells": [
+          {
+            "position": {
+              "x": 620,
+              "y": 120
+            },
+            "size": {
+              "width": 540,
+              "height": 290
+            },
+            "attrs": {
+              "body": {
+                "stroke": "green"
+              },
+              "label": {
+                "text": "Docker Container Boundary"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "99d7a945-58ef-4053-93c6-51b3253f383d",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Docker Container Boundary",
+              "description": "Container juice_shop (bkimminich/juice-shop), exposto apenas em 127.0.0.1:3000",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "containedElements": [
+                "99d1426c-ddc8-439f-bfa3-c88acb1dbc9c",
+                "24013316-0acf-40db-af72-3b184b649e29"
+              ],
+              "crossingFlows": [
+                "1c23b6d1-9a15-4299-9c49-b44092550f68",
+                "9c4ac4aa-9908-4717-b615-3da2ff2cba11"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 20,
+              "y": 215
+            },
+            "size": {
+              "width": 160,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Customer / User"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "6c88bc77-d245-4f89-8d03-15ac98f07b05"
+                },
+                {
+                  "group": "right",
+                  "id": "b3fd646f-9712-4543-a2ea-16003febff03"
+                },
+                {
+                  "group": "bottom",
+                  "id": "059bdf42-b160-49e0-8943-7d0fb350c1f8"
+                },
+                {
+                  "group": "left",
+                  "id": "91afaed4-7f3d-49c2-b8c1-1382f0f31ef9"
+                }
+              ]
+            },
+            "id": "7a8aebbf-87d6-42a3-9f4a-34a03c120ead",
+            "data": {
+              "name": "Customer / User",
+              "description": "",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "afb5bc70-a9fc-46b9-8812-1dea54b8fb30",
+                  "threatId": "e67ddd5f-a500-4ca6-9408-dfb946c17a26",
+                  "number": 1,
+                  "title": "Roubo de conta (account impersonation)",
+                  "type": "Spoofing",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "",
+                  "description": "Um atacante faz-se passar por um utilizador legitimo usando passwords fracas, credential stuffing ou tokens roubados. OWASP A07:2025 Authentication Failures.",
+                  "mitigation": "Politica de passwords fortes, MFA, rate limiting e bloqueio apos varias tentativas falhadas no login."
+                }
+              ],
+              "hasOpenThreats": true,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 300,
+              "y": 205
+            },
+            "size": {
+              "width": 100,
+              "height": 100
+            },
+            "attrs": {
+              "text": {
+                "text": "Web Browser"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 3,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "72c2604b-c7ae-40ed-b5ca-5be3433c1a7f"
+                },
+                {
+                  "group": "right",
+                  "id": "878c0587-45a5-4d42-83c1-eaa5695422ce"
+                },
+                {
+                  "group": "bottom",
+                  "id": "ac998e01-6c66-4695-af52-dd0c8a00c9eb"
+                },
+                {
+                  "group": "left",
+                  "id": "326ca702-c089-4db2-a1c4-c1718fc70bc1"
+                }
+              ]
+            },
+            "id": "c35e3a79-1059-4535-97f3-180c4b9f89cd",
+            "data": {
+              "name": "Web Browser",
+              "description": "",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "64a3e5ef-4289-4c8f-a289-ab4c2525ae61",
+                  "threatId": "55b7a05b-ac55-4709-ac8a-fc3f5d678c72",
+                  "number": 2,
+                  "title": "Cross-site scripting (XSS)",
+                  "type": "Tampering",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "",
+                  "description": "Script malicioso injetado (pesquisa, reviews, campos de perfil) executa no browser da vitima e pode roubar o token de sessao. OWASP A05:2025 Injection.",
+                  "mitigation": "Encoding do output, nao contornar a sanitizacao do Angular, Content-Security-Policy restritiva, cookies HttpOnly."
+                }
+              ],
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 680,
+              "y": 205
+            },
+            "size": {
+              "width": 100,
+              "height": 100
+            },
+            "attrs": {
+              "text": {
+                "text": "Juice Shop\nApplication"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 4,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "dcee362d-a909-45d3-9791-95780d272fe8"
+                },
+                {
+                  "group": "right",
+                  "id": "befa5baa-b5e5-4a9c-b325-c318fed909a6"
+                },
+                {
+                  "group": "bottom",
+                  "id": "d3ec6e78-7db8-4c32-850e-50287bb9f34f"
+                },
+                {
+                  "group": "left",
+                  "id": "cff5f9d3-1424-47b9-869b-ad5650942f7d"
+                }
+              ]
+            },
+            "id": "99d1426c-ddc8-439f-bfa3-c88acb1dbc9c",
+            "data": {
+              "name": "Juice Shop\nApplication",
+              "description": "",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "47c20ce4-d62e-44bd-bc66-ad1baa260642",
+                  "threatId": "fce7eb46-f21c-4781-a357-e9e1f92f8fbf",
+                  "number": 4,
+                  "title": "SQL injection",
+                  "type": "Tampering",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "",
+                  "description": "Input nao validado concatenado em queries SQL (login, pesquisa de produtos) permite ler ou alterar dados e entrar como administrador sem password. OWASP A05:2025 Injection.",
+                  "mitigation": "Queries parametrizadas / ORM sem SQL concatenado, validacao de input, utilizador da BD com privilegios minimos."
+                },
+                {
+                  "id": "b0f2ac3b-4970-438b-91ca-08ec528c72ef",
+                  "threatId": "a51ab7b6-8340-4e96-ac00-68b0ba03ad3e",
+                  "number": 5,
+                  "title": "Controlo de acessos falhado (IDOR / acesso a admin)",
+                  "type": "Elevation of privilege",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "",
+                  "description": "Um utilizador comum acede a secao de administracao ou a recursos de outros utilizadores (ex.: cesto) alterando o ID no pedido. OWASP A01:2025 Broken Access Control.",
+                  "mitigation": "Verificacao de autorizacao no servidor em cada pedido, deny by default, nao confiar em IDs enviados pelo cliente."
+                },
+                {
+                  "id": "a3024f5b-781c-498b-a52d-da14628f05af",
+                  "threatId": "4d008211-e47a-49bc-82ee-9a3ede659099",
+                  "number": 6,
+                  "title": "Falta de registo e auditoria",
+                  "type": "Repudiation",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "",
+                  "description": "Acoes criticas (logins, encomendas, alteracoes de admin) nao ficam registadas de forma fiavel; um atacante pode negar as suas acoes e o ataque passa despercebido. OWASP A09:2025 Security Logging and Alerting Failures.",
+                  "mitigation": "Logs centralizados e protegidos contra alteracao, com alertas para eventos suspeitos (ex.: muitos logins falhados)."
+                },
+                {
+                  "id": "7548f387-ac5e-4fec-a177-dc95f3435071",
+                  "threatId": "cb33b921-bf41-43a5-a360-5065f1239851",
+                  "number": 7,
+                  "title": "Imagem Docker ou dependencias comprometidas",
+                  "type": "Tampering",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "",
+                  "description": "A imagem e usada com a tag :latest e a aplicacao depende de muitos pacotes npm; uma versao vulneravel ou maliciosa entra no container sem controlo. OWASP A03:2025 Software Supply Chain Failures.",
+                  "mitigation": "Fixar a imagem por versao/digest, scan da imagem e das dependencias no pipeline (Trivy, npm audit / SCA)."
+                }
+              ],
+              "hasOpenThreats": true,
+              "handlesCardPayment": true,
+              "handlesGoodsOrServices": true,
+              "isWebApplication": true,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 940,
+              "y": 215
+            },
+            "size": {
+              "width": 160,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Juice Shop\nDatabase"
+              },
+              "topLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 5,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "cd2f081e-3a7c-41e3-87ee-f1a35228c4fe"
+                },
+                {
+                  "group": "right",
+                  "id": "9e0f13c0-d78a-4fd4-8a4b-934cef005aba"
+                },
+                {
+                  "group": "bottom",
+                  "id": "73bee760-07d6-41e9-a664-0d1c6edca51b"
+                },
+                {
+                  "group": "left",
+                  "id": "4ee98bdc-7a67-4a5a-a762-b3b826176441"
+                }
+              ]
+            },
+            "id": "24013316-0acf-40db-af72-3b184b649e29",
+            "data": {
+              "name": "Juice Shop\nDatabase",
+              "description": "",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "806b52cc-4e9f-412d-a501-cf83bb339ab2",
+                  "threatId": "1c2d4048-e44c-4886-9c9f-cd44f8e24a5f",
+                  "number": 8,
+                  "title": "Acesso nao autorizado aos dados",
+                  "type": "Information disclosure",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "",
+                  "description": "Dados pessoais e hashes de passwords (MD5, fraco) podem ser lidos via SQL injection ou se o ficheiro da BD for exposto. OWASP A04:2025 Cryptographic Failures / A01:2025.",
+                  "mitigation": "Hash forte para passwords (bcrypt/Argon2), cifrar dados sensiveis, restringir o acesso a BD apenas a aplicacao."
+                }
+              ],
+              "hasOpenThreats": true,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": true,
+              "storesInventory": true
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "User requests",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
+                  "labelText": {
+                    "text": "User requests",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "position": 0.5
+              }
+            ],
+            "id": "f9f891d6-adc3-4852-806e-87a2d409b3c6",
+            "source": {
+              "cell": "7a8aebbf-87d6-42a3-9f4a-34a03c120ead",
+              "port": "b3fd646f-9712-4543-a2ea-16003febff03"
+            },
+            "target": {
+              "cell": "c35e3a79-1059-4535-97f3-180c4b9f89cd",
+              "port": "326ca702-c089-4db2-a1c4-c1718fc70bc1"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 11,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "HTTP requests",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "HTTP",
+              "threats": [
+                {
+                  "id": "bcef3476-8df0-465c-8cb4-04ae710ee074",
+                  "threatId": "a1e45c16-176e-44df-95d2-e1c364333b14",
+                  "number": 3,
+                  "title": "Intercecao ou alteracao do trafego HTTP",
+                  "type": "Information disclosure",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "",
+                  "description": "O trafego entre o browser e a aplicacao segue em HTTP sem cifra; credenciais e tokens JWT podem ser lidos ou alterados (man-in-the-middle). OWASP A04:2025 Cryptographic Failures.",
+                  "mitigation": "Servir apenas por HTTPS/TLS, ativar HSTS, cookies com a flag Secure."
+                }
+              ],
+              "trustBoundaryIds": [
+                "99d7a945-58ef-4053-93c6-51b3253f383d"
+              ]
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
+                  "labelText": {
+                    "text": "HTTP requests",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "position": 0.5
+              }
+            ],
+            "id": "1c23b6d1-9a15-4299-9c49-b44092550f68",
+            "source": {
+              "cell": "c35e3a79-1059-4535-97f3-180c4b9f89cd",
+              "port": "72c2604b-c7ae-40ed-b5ca-5be3433c1a7f"
+            },
+            "target": {
+              "cell": "99d1426c-ddc8-439f-bfa3-c88acb1dbc9c",
+              "port": "dcee362d-a909-45d3-9791-95780d272fe8"
+            },
+            "vertices": [
+              {
+                "x": 540,
+                "y": 160
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 12,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "HTTP responses",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "HTTP",
+              "threats": [],
+              "trustBoundaryIds": [
+                "99d7a945-58ef-4053-93c6-51b3253f383d"
+              ]
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
+                  "labelText": {
+                    "text": "HTTP responses",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "position": 0.5
+              }
+            ],
+            "id": "9c4ac4aa-9908-4717-b615-3da2ff2cba11",
+            "source": {
+              "cell": "99d1426c-ddc8-439f-bfa3-c88acb1dbc9c",
+              "port": "d3ec6e78-7db8-4c32-850e-50287bb9f34f"
+            },
+            "target": {
+              "cell": "c35e3a79-1059-4535-97f3-180c4b9f89cd",
+              "port": "ac998e01-6c66-4695-af52-dd0c8a00c9eb"
+            },
+            "vertices": [
+              {
+                "x": 540,
+                "y": 355
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 13,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Read/write operations",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "SQL (Sequelize/SQLite)",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
+                  "labelText": {
+                    "text": "Read/write operations",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "position": 0.5
+              }
+            ],
+            "id": "d883642a-bf3e-490f-85a3-6d9bedbcf6ac",
+            "source": {
+              "cell": "99d1426c-ddc8-439f-bfa3-c88acb1dbc9c",
+              "port": "dcee362d-a909-45d3-9791-95780d272fe8"
+            },
+            "target": {
+              "cell": "24013316-0acf-40db-af72-3b184b649e29",
+              "port": "cd2f081e-3a7c-41e3-87ee-f1a35228c4fe"
+            },
+            "vertices": [
+              {
+                "x": 860,
+                "y": 160
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 14,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Retrieved data",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "SQL (Sequelize/SQLite)",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
+                  "labelText": {
+                    "text": "Retrieved data",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "position": 0.5
+              }
+            ],
+            "id": "87903df6-582f-43a0-8b6f-e89e43b83e56",
+            "source": {
+              "cell": "24013316-0acf-40db-af72-3b184b649e29",
+              "port": "73bee760-07d6-41e9-a664-0d1c6edca51b"
+            },
+            "target": {
+              "cell": "99d1426c-ddc8-439f-bfa3-c88acb1dbc9c",
+              "port": "d3ec6e78-7db8-4c32-850e-50287bb9f34f"
+            },
+            "vertices": [
+              {
+                "x": 860,
+                "y": 355
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "",
+    "threatTop": 8
+  }
+}
