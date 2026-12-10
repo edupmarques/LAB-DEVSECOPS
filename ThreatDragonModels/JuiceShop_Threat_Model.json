@@ -3,7 +3,7 @@
   "summary": {
     "title": "Juice Shop Secure Pipeline",
     "owner": "edupmarques&joaofvcardoso",
-    "description": "Modelo de ameacas da OWASP Juice Shop a correr em Docker (LES2026, Tutorial 10, Exercicio 1).",
+    "description": "Threat model of OWASP Juice Shop running in Docker (LES2026, Tutorial 10, Exercise 1).",
     "id": 0
   },
   "detail": {
@@ -23,7 +23,7 @@
         "placeholder": "New STRIDE diagram description",
         "thumbnail": "./public/content/images/thumbnail.stride.jpg",
         "version": "2.6.2",
-        "description": "Utilizador -> Browser -> Juice Shop -> Base de dados, com a aplicacao e a BD dentro do container Docker.",
+        "description": "User -> Browser -> Juice Shop -> Database, with the application and the database inside the Docker container.",
         "cells": [
           {
             "position": {
@@ -49,7 +49,7 @@
             "data": {
               "type": "tm.BoundaryBox",
               "name": "Docker Container Boundary",
-              "description": "Container juice_shop (bkimminich/juice-shop), exposto apenas em 127.0.0.1:3000",
+              "description": "Container juice_shop (bkimminich/juice-shop), exposed only on 127.0.0.1:3000.",
               "isTrustBoundary": true,
               "hasOpenThreats": false,
               "containedElements": [
@@ -179,14 +179,14 @@
                   "id": "afb5bc70-a9fc-46b9-8812-1dea54b8fb30",
                   "threatId": "e67ddd5f-a500-4ca6-9408-dfb946c17a26",
                   "number": 1,
-                  "title": "Roubo de conta (account impersonation)",
+                  "title": "Account impersonation",
                   "type": "Spoofing",
                   "modelType": "STRIDE",
                   "status": "Open",
                   "severity": "High",
                   "score": "",
-                  "description": "Um atacante faz-se passar por um utilizador legitimo usando passwords fracas, credential stuffing ou tokens roubados. OWASP A07:2025 Authentication Failures.",
-                  "mitigation": "Politica de passwords fortes, MFA, rate limiting e bloqueio apos varias tentativas falhadas no login."
+                  "description": "An attacker impersonates a legitimate customer using weak or reused passwords (brute force, credential stuffing) or a stolen session token. OWASP A07:2025 Authentication Failures.",
+                  "mitigation": "Strong password policy, multi-factor authentication, rate limiting and account lockout after repeated failed logins."
                 }
               ],
               "hasOpenThreats": true,
@@ -316,8 +316,8 @@
                   "status": "Open",
                   "severity": "High",
                   "score": "",
-                  "description": "Script malicioso injetado (pesquisa, reviews, campos de perfil) executa no browser da vitima e pode roubar o token de sessao. OWASP A05:2025 Injection.",
-                  "mitigation": "Encoding do output, nao contornar a sanitizacao do Angular, Content-Security-Policy restritiva, cookies HttpOnly."
+                  "description": "Malicious script injected through the search, product reviews or profile fields runs in the victim's browser and can steal the session token. OWASP A05:2025 Injection.",
+                  "mitigation": "Context-aware output encoding, never bypass Angular's sanitisation, restrictive Content-Security-Policy, HttpOnly cookies."
                 }
               ],
               "hasOpenThreats": true,
@@ -450,47 +450,47 @@
                   "status": "Open",
                   "severity": "High",
                   "score": "",
-                  "description": "Input nao validado concatenado em queries SQL (login, pesquisa de produtos) permite ler ou alterar dados e entrar como administrador sem password. OWASP A05:2025 Injection.",
-                  "mitigation": "Queries parametrizadas / ORM sem SQL concatenado, validacao de input, utilizador da BD com privilegios minimos."
+                  "description": "Unvalidated input concatenated into SQL queries (login, product search) allows reading or modifying data and logging in as administrator without a password. OWASP A05:2025 Injection.",
+                  "mitigation": "Parameterised queries / ORM without string concatenation, input validation, least-privilege database user."
                 },
                 {
                   "id": "b0f2ac3b-4970-438b-91ca-08ec528c72ef",
                   "threatId": "a51ab7b6-8340-4e96-ac00-68b0ba03ad3e",
                   "number": 5,
-                  "title": "Controlo de acessos falhado (IDOR / acesso a admin)",
+                  "title": "Broken access control (IDOR / admin access)",
                   "type": "Elevation of privilege",
                   "modelType": "STRIDE",
                   "status": "Open",
                   "severity": "High",
                   "score": "",
-                  "description": "Um utilizador comum acede a secao de administracao ou a recursos de outros utilizadores (ex.: cesto) alterando o ID no pedido. OWASP A01:2025 Broken Access Control.",
-                  "mitigation": "Verificacao de autorizacao no servidor em cada pedido, deny by default, nao confiar em IDs enviados pelo cliente."
+                  "description": "A regular user reaches the administration section or other users' resources (e.g. baskets) by changing an identifier in the request. OWASP A01:2025 Broken Access Control.",
+                  "mitigation": "Server-side authorisation checks on every request, deny by default, never trust identifiers sent by the client."
                 },
                 {
                   "id": "a3024f5b-781c-498b-a52d-da14628f05af",
                   "threatId": "4d008211-e47a-49bc-82ee-9a3ede659099",
                   "number": 6,
-                  "title": "Falta de registo e auditoria",
+                  "title": "Insufficient logging and auditing",
                   "type": "Repudiation",
                   "modelType": "STRIDE",
                   "status": "Open",
                   "severity": "Medium",
                   "score": "",
-                  "description": "Acoes criticas (logins, encomendas, alteracoes de admin) nao ficam registadas de forma fiavel; um atacante pode negar as suas acoes e o ataque passa despercebido. OWASP A09:2025 Security Logging and Alerting Failures.",
-                  "mitigation": "Logs centralizados e protegidos contra alteracao, com alertas para eventos suspeitos (ex.: muitos logins falhados)."
+                  "description": "Critical actions (logins, orders, admin changes) are not reliably logged, so an attacker can deny their actions and attacks go unnoticed. OWASP A09:2025 Security Logging and Alerting Failures.",
+                  "mitigation": "Centralised, tamper-resistant logs and alerts for suspicious events (e.g. many failed logins)."
                 },
                 {
                   "id": "7548f387-ac5e-4fec-a177-dc95f3435071",
                   "threatId": "cb33b921-bf41-43a5-a360-5065f1239851",
                   "number": 7,
-                  "title": "Imagem Docker ou dependencias comprometidas",
+                  "title": "Compromised Docker image or dependencies",
                   "type": "Tampering",
                   "modelType": "STRIDE",
                   "status": "Open",
                   "severity": "Medium",
                   "score": "",
-                  "description": "A imagem e usada com a tag :latest e a aplicacao depende de muitos pacotes npm; uma versao vulneravel ou maliciosa entra no container sem controlo. OWASP A03:2025 Software Supply Chain Failures.",
-                  "mitigation": "Fixar a imagem por versao/digest, scan da imagem e das dependencias no pipeline (Trivy, npm audit / SCA)."
+                  "description": "The image is pulled with the :latest tag and the application depends on many npm packages; a vulnerable or malicious version can enter the container unnoticed. OWASP A03:2025 Software Supply Chain Failures.",
+                  "mitigation": "Pin the image by version or digest; scan the image and dependencies in the pipeline (e.g. Trivy, npm audit / SCA)."
                 }
               ],
               "hasOpenThreats": true,
@@ -622,14 +622,14 @@
                   "id": "806b52cc-4e9f-412d-a501-cf83bb339ab2",
                   "threatId": "1c2d4048-e44c-4886-9c9f-cd44f8e24a5f",
                   "number": 8,
-                  "title": "Acesso nao autorizado aos dados",
+                  "title": "Unauthorized data access",
                   "type": "Information disclosure",
                   "modelType": "STRIDE",
                   "status": "Open",
                   "severity": "High",
                   "score": "",
-                  "description": "Dados pessoais e hashes de passwords (MD5, fraco) podem ser lidos via SQL injection ou se o ficheiro da BD for exposto. OWASP A04:2025 Cryptographic Failures / A01:2025.",
-                  "mitigation": "Hash forte para passwords (bcrypt/Argon2), cifrar dados sensiveis, restringir o acesso a BD apenas a aplicacao."
+                  "description": "Personal data and weak (MD5) password hashes can be read through SQL injection or if the database file is exposed. OWASP A04:2025 Cryptographic Failures / A01:2025 Broken Access Control.",
+                  "mitigation": "Strong password hashing (bcrypt/Argon2), encryption of sensitive data, database reachable only by the application."
                 }
               ],
               "hasOpenThreats": true,
@@ -751,14 +751,14 @@
                   "id": "bcef3476-8df0-465c-8cb4-04ae710ee074",
                   "threatId": "a1e45c16-176e-44df-95d2-e1c364333b14",
                   "number": 3,
-                  "title": "Intercecao ou alteracao do trafego HTTP",
+                  "title": "Interception or tampering of HTTP traffic",
                   "type": "Information disclosure",
                   "modelType": "STRIDE",
                   "status": "Open",
                   "severity": "Medium",
                   "score": "",
-                  "description": "O trafego entre o browser e a aplicacao segue em HTTP sem cifra; credenciais e tokens JWT podem ser lidos ou alterados (man-in-the-middle). OWASP A04:2025 Cryptographic Failures.",
-                  "mitigation": "Servir apenas por HTTPS/TLS, ativar HSTS, cookies com a flag Secure."
+                  "description": "Traffic between the browser and the application uses plain HTTP, so credentials and JWT tokens can be read or modified by a man-in-the-middle. OWASP A04:2025 Cryptographic Failures.",
+                  "mitigation": "Serve the application only over HTTPS/TLS, enable HSTS, set the Secure flag on cookies."
                 }
               ],
               "trustBoundaryIds": [
